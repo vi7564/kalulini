@@ -30,7 +30,7 @@ export default function ParentDashboardPage() {
   return (
     <PortalLayout title={`Parent Portal: ${currentUser?.displayName || 'Guardian'}`} subtitle="Authorized Guardian Console &bull; Confidential records strictly limited to your registered ward">
       {/* Ward Profile Banner */}
-      <div className="bg-charcoal-900 text-white rounded-3xl p-6 sm:p-8 border border-charcoal-800 shadow-institution flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="bg-gradient-to-br from-charcoal-900/80 via-charcoal-900/70 to-charcoal-950/85 backdrop-blur-xl text-white rounded-3xl p-6 sm:p-8 border border-white/10 shadow-institution flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="flex items-center gap-5">
           <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border-2 border-gold-400 shrink-0">
             <img src={student.photoURL} alt={student.firstName} className="w-full h-full object-cover" />
@@ -131,7 +131,7 @@ export default function ParentDashboardPage() {
         </div>
 
         <div className="lg:col-span-5 space-y-4">
-          <div className="p-6 rounded-2xl bg-charcoal-900 text-white border border-charcoal-800 space-y-3">
+          <div className="p-6 rounded-2xl bg-gradient-to-br from-charcoal-900/80 via-charcoal-900/60 to-charcoal-950/80 backdrop-blur-xl text-white border border-white/10 shadow-lg space-y-3">
             <span className="text-xs font-bold uppercase tracking-wider text-gold-400">Parental Direct Contact</span>
             <h4 className="font-bold text-base">Office of the Deputy Principal</h4>
             <p className="text-xs text-slate-300 leading-relaxed">

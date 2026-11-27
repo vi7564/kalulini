@@ -81,7 +81,7 @@ export const TestimonialsAndAlumni: React.FC = () => {
         </div>
 
         {/* Location / Campus Map & Contact Preview (Sections 18 & 19) */}
-        <div className="bg-charcoal-900 rounded-3xl p-8 sm:p-12 text-white border border-charcoal-800 shadow-2xl">
+        <div className="bg-gradient-to-br from-charcoal-900/80 via-charcoal-900/60 to-charcoal-950/80 backdrop-blur-xl rounded-3xl p-8 sm:p-12 text-white border border-white/10 shadow-2xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-4">
               <span className="text-xs font-bold uppercase tracking-widest text-gold-400">

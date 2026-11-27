@@ -8,7 +8,7 @@ export const AdmissionsCTA: React.FC = () => {
   return (
     <section className="py-16 sm:py-20 bg-charcoal-950 text-white relative border-b border-charcoal-800">
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-charcoal-900 border border-charcoal-800 rounded-3xl p-8 sm:p-12 shadow-xl">
+        <div className="bg-gradient-to-br from-charcoal-900/80 via-charcoal-900/60 to-charcoal-950/80 backdrop-blur-xl border border-white/10 rounded-3xl p-8 sm:p-12 shadow-2xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-8 space-y-5">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 text-gold-300 text-xs font-bold uppercase tracking-wider border border-amber-400/30">

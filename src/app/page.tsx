@@ -195,118 +195,119 @@ export default function HomePage() {
 
       <main className="pb-20 md:pb-0">
         {/* Hero Section */}
-        <section className="relative isolate overflow-hidden bg-slate-950 text-white">
+        <section className="relative isolate overflow-hidden bg-slate-100 text-slate-900">
           <Image
             src="/image1.webp"
             alt="Kalulini Boys High School Campus"
             fill
             priority
-            unoptimized
             sizes="100vw"
-            className="object-cover object-center sm:object-[68%_center] transition-transform duration-1000 ease-out hover:scale-105"
+            quality={90}
+            className="object-cover object-center sm:object-[68%_center]"
           />
-          {/* Reduced directional overlay: maintains strong text contrast on the left, clear and sharp on the right */}
-          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/55 to-transparent pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-slate-950/20 pointer-events-none" />
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-full bg-gradient-to-r from-[#10233f]/40 via-[#10233f]/20 to-transparent" />
 
-          <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-            <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr]">
-              <Reveal className="!translate-y-0 !opacity-100">
-                <div className="rounded-2xl sm:rounded-3xl border border-slate-800 bg-slate-900/90 backdrop-blur-md p-6 sm:p-8 lg:p-10 shadow-2xl">
-                  <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-aqua-500/40 bg-aqua-950/80 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-aqua-300">
-                    <Sparkles className="h-3.5 w-3.5 text-gold" />
+          <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+            <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr]">
+              <Reveal y={12} hoverLift>
+                <div className="rounded-2xl border border-white/90 bg-white/[0.62] p-6 shadow-[0_12px_36px_rgba(15,23,42,0.14),inset_0_1px_0_rgba(255,255,255,0.95)] ring-1 ring-[#10233f]/10 backdrop-blur-[1px] transition-[transform,box-shadow] duration-300 ease-out motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-[0_16px_40px_rgba(15,23,42,0.18),inset_0_1px_0_rgba(255,255,255,0.95)] motion-reduce:transition-none sm:p-8 lg:p-10">
+                  <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-aqua-200 bg-aqua-50 px-4 py-2 text-xs font-bold uppercase tracking-wider text-aqua-900">
+                    <Sparkles className="h-4 w-4 text-amber-700" />
                     <span>Extra-County Public Boarding School</span>
                   </div>
-                  <h1 className="max-w-xl text-3xl font-black tracking-tight text-white sm:text-4xl lg:text-5xl font-display leading-tight">
+                  <h1
+                    className="max-w-xl text-3xl font-bold leading-[1.04] tracking-tight text-[#10233f] sm:text-4xl lg:text-5xl"
+                    style={{ textShadow: '0 1px 2px rgba(15, 23, 42, 0.12)' }}
+                  >
                     Kalulini Boys High School
                   </h1>
-                  <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+                  <p className="mt-4 max-w-xl text-base leading-relaxed text-[#10233f] sm:text-lg">
                     A disciplined, purpose-driven learning community in Kibwezi, Makueni County, nurturing academic distinction, STEM innovation, and servant leadership in every young man.
                   </p>
 
-                  <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                  <div className="mt-8 flex flex-col gap-4 sm:flex-row">
                     <Link
                       href="/admissions/apply"
-                      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gold px-6 py-3.5 font-bold text-slate-950 shadow-md transition hover:bg-gold-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua-400"
+                      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gold px-6 py-4 font-bold text-[#10233f] shadow-sm transition duration-200 motion-safe:hover:-translate-y-0.5 hover:bg-gold-400 hover:shadow-md motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua-700"
                     >
                       Apply for Admission <ArrowRight className="h-4 w-4" />
                     </Link>
                     <Link
                       href="/academics"
-                      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-800/90 px-6 py-3.5 font-semibold text-slate-100 shadow-sm transition hover:bg-slate-700 hover:border-slate-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua-400"
+                      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white/70 px-6 py-4 font-bold text-[#10233f] shadow-sm transition duration-200 motion-safe:hover:-translate-y-0.5 hover:bg-white hover:shadow-md motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua-700"
                     >
                       Explore Academics
                     </Link>
                   </div>
 
-                  <div className="mt-8 grid gap-3 sm:grid-cols-3">
-                    <div className="flex items-center gap-2.5 rounded-xl border border-slate-800 bg-slate-950/70 p-3">
-                      <Sparkles className="h-4 w-4 text-gold shrink-0" />
-                      <span className="text-xs font-medium text-slate-300">CBC & KNEC Aligned</span>
+                  <div className="mt-8 grid gap-4 sm:grid-cols-3">
+                    <div className="flex items-center gap-2 rounded-2xl border border-white/90 bg-white/[0.56] p-4 shadow-sm backdrop-blur-[1px]">
+                      <Sparkles className="h-4 w-4 shrink-0 text-amber-700" />
+                      <span className="text-xs font-bold text-[#10233f]">CBC & KNEC Aligned</span>
                     </div>
-                    <div className="flex items-center gap-2.5 rounded-xl border border-slate-800 bg-slate-950/70 p-3">
-                      <GraduationCap className="h-4 w-4 text-aqua-400 shrink-0" />
-                      <span className="text-xs font-medium text-slate-300">STEM Focused Labs</span>
+                    <div className="flex items-center gap-2 rounded-2xl border border-white/90 bg-white/[0.56] p-4 shadow-sm backdrop-blur-[1px]">
+                      <GraduationCap className="h-4 w-4 shrink-0 text-aqua-800" />
+                      <span className="text-xs font-bold text-[#10233f]">STEM Focused Labs</span>
                     </div>
-                    <div className="flex items-center gap-2.5 rounded-xl border border-slate-800 bg-slate-950/70 p-3">
-                      <School className="h-4 w-4 text-gold shrink-0" />
-                      <span className="text-xs font-medium text-slate-300">Category C2 Institution</span>
+                    <div className="flex items-center gap-2 rounded-2xl border border-white/90 bg-white/[0.56] p-4 shadow-sm backdrop-blur-[1px]">
+                      <School className="h-4 w-4 shrink-0 text-amber-700" />
+                      <span className="text-xs font-bold text-[#10233f]">Category C2 Institution</span>
                     </div>
                   </div>
                 </div>
               </Reveal>
 
-              <Reveal delay={0.08} className="!translate-y-0 !opacity-100">
-                <div className="rounded-2xl sm:rounded-3xl border border-white/20 bg-slate-950/50 backdrop-blur-md p-6 sm:p-7 text-white shadow-2xl">
-                  <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-4">
+              <Reveal delay={0.08} y={12} hoverLift>
+                <div className="rounded-2xl border border-white/90 bg-white/[0.62] p-6 text-[#10233f] shadow-[0_12px_36px_rgba(15,23,42,0.14),inset_0_1px_0_rgba(255,255,255,0.95)] ring-1 ring-[#10233f]/10 backdrop-blur-[1px] transition-[transform,box-shadow] duration-300 ease-out motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-[0_16px_40px_rgba(15,23,42,0.18),inset_0_1px_0_rgba(255,255,255,0.95)] motion-reduce:transition-none sm:p-8">
+                  <div className="flex items-center justify-between gap-4 border-b border-slate-200 pb-4">
                     <div>
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-gold">Institutional Snapshot</span>
-                      <h3 className="text-sm font-semibold text-slate-200 mt-0.5">Verified School Profile</h3>
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-amber-950">Institutional Snapshot</span>
+                      <h3 className="mt-2 text-sm font-bold text-[#10233f]">Verified School Profile</h3>
                     </div>
-                    <Badge variant="gold" size="sm">Admissions Open</Badge>
+                    <Badge variant="gold" size="sm" className="!font-bold">Admissions Open</Badge>
                   </div>
 
-                  <div className="mt-5 space-y-3.5">
-                    <div className="flex items-center gap-4 rounded-xl border border-white/10 bg-slate-900/60 backdrop-blur-sm p-3.5">
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-aqua-950/80 text-aqua-400 border border-aqua-800/50">
+                  <div className="mt-6 space-y-4">
+                    <div className="flex items-center gap-4 rounded-2xl border border-white/90 bg-white/[0.56] p-4 shadow-[0_2px_8px_rgba(15,23,42,0.06),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-[1px] transition-[transform,box-shadow] duration-200 ease-out motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-[0_6px_14px_rgba(15,23,42,0.1),inset_0_1px_0_rgba(255,255,255,0.95)] motion-reduce:transition-none">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-aqua-200 bg-aqua-50 text-aqua-800">
                         <Users className="h-5 w-5" aria-hidden="true" />
                       </div>
                       <div>
-                        <div className="text-2xl font-black text-white font-display">
+                        <div className="text-2xl font-bold text-[#10233f]">
                           <AnimatedCounter value={840} suffix="+" />
                         </div>
-                        <div className="text-xs font-medium text-slate-300">Enrolled Boarding Scholars</div>
+                        <div className="text-xs font-normal text-[#10233f]">Enrolled Boarding Scholars</div>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-4 rounded-xl border border-white/10 bg-slate-900/60 backdrop-blur-sm p-3.5">
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-950/80 text-gold border border-amber-800/50">
+                    <div className="flex items-center gap-4 rounded-2xl border border-white/90 bg-white/[0.56] p-4 shadow-[0_2px_8px_rgba(15,23,42,0.06),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-[1px] transition-[transform,box-shadow] duration-200 ease-out motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-[0_6px_14px_rgba(15,23,42,0.1),inset_0_1px_0_rgba(255,255,255,0.95)] motion-reduce:transition-none">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-amber-200 bg-amber-50 text-amber-800">
                         <GraduationCap className="h-5 w-5" aria-hidden="true" />
                       </div>
                       <div>
-                        <div className="text-2xl font-black text-white font-display">
+                        <div className="text-2xl font-bold text-[#10233f]">
                           <AnimatedCounter value={42} />
                         </div>
-                        <div className="text-xs font-medium text-slate-300">TSC & BOM Teaching Staff</div>
+                        <div className="text-xs font-normal text-[#10233f]">TSC & BOM Teaching Staff</div>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-4 rounded-xl border border-white/10 bg-slate-900/60 backdrop-blur-sm p-3.5">
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-aqua-950/80 text-aqua-400 border border-aqua-800/50">
+                    <div className="flex items-center gap-4 rounded-2xl border border-white/90 bg-white/[0.56] p-4 shadow-[0_2px_8px_rgba(15,23,42,0.06),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-[1px] transition-[transform,box-shadow] duration-200 ease-out motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-[0_6px_14px_rgba(15,23,42,0.1),inset_0_1px_0_rgba(255,255,255,0.95)] motion-reduce:transition-none">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-aqua-200 bg-aqua-50 text-aqua-800">
                         <BookOpen className="h-5 w-5" aria-hidden="true" />
                       </div>
                       <div>
-                        <div className="text-2xl font-black text-white font-display">
+                        <div className="text-2xl font-bold text-[#10233f]">
                           <AnimatedCounter value={4} />
                         </div>
-                        <div className="text-xs font-medium text-slate-300">Academic Departments & 12 Subjects</div>
+                        <div className="text-xs font-normal text-[#10233f]">Academic Departments & 12 Subjects</div>
                       </div>
                     </div>
                   </div>
 
-                  <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
-                    <span>KNEC Code: <strong className="text-slate-200">18325201</strong></span>
-                    <span>UIC: <strong className="text-slate-200">CEK8</strong></span>
+                  <div className="mt-6 flex items-center justify-between border-t border-slate-200 pt-4 text-xs text-[#10233f]">
+                    <span>KNEC Code: <strong className="font-bold text-[#10233f]">18325201</strong></span>
+                    <span>UIC: <strong className="font-bold text-[#10233f]">CEK8</strong></span>
                   </div>
                 </div>
               </Reveal>
@@ -380,7 +381,7 @@ export default function HomePage() {
             {institutionalStats.map((item, index) => {
               const StatIcon = [Users, GraduationCap, BookOpen, Award][index];
               return (
-                <Reveal key={item.label} delay={index * 0.05}>
+                <Reveal key={item.label} delay={index * 0.05} hoverLift>
                   <div className="group rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm hover:shadow-md hover:border-aqua-400 transition-all duration-300 flex flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between mb-4">
@@ -421,7 +422,7 @@ export default function HomePage() {
               {departments.map((department, index) => {
                 const DeptIcon = [BookOpen, Sparkles, School, Activity][index];
                 return (
-                  <Reveal key={department.name} delay={index * 0.06}>
+                  <Reveal key={department.name} delay={index * 0.06} hoverLift>
                     <div className="group rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm hover:shadow-md hover:border-aqua-400 transition-all duration-300 flex flex-col justify-between">
                       <div>
                         <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-aqua-50 border border-aqua-200/80 text-aqua-700 group-hover:scale-105 group-hover:bg-aqua-600 group-hover:text-white transition-all">
@@ -448,27 +449,31 @@ export default function HomePage() {
 
         {/* Admissions CTA */}
         <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <Reveal>
-            <div className="overflow-hidden rounded-3xl bg-slate-900 border border-slate-800 p-8 text-white shadow-xl sm:p-12">
-              <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+          <Reveal hoverLift>
+            <div className="relative isolate overflow-hidden rounded-3xl border border-white/20 bg-gradient-to-br from-slate-900/80 via-slate-900/65 to-slate-950/85 backdrop-blur-2xl p-8 text-white shadow-2xl sm:p-12 ring-1 ring-white/10">
+              {/* Subtle ambient glass reflections */}
+              <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-aqua-500/10 blur-3xl" />
+              <div className="pointer-events-none absolute -left-20 -bottom-20 h-64 w-64 rounded-full bg-gold/10 blur-3xl" />
+
+              <div className="relative z-10 flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
                 <div className="max-w-2xl space-y-4">
                   <Badge variant="gold">Admissions Open 2026/2027</Badge>
                   <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl font-display text-white">
                     Join a Community Committed to Distinction
                   </h2>
-                  <p className="text-sm sm:text-base leading-relaxed text-slate-300">
+                  <p className="text-sm sm:text-base leading-relaxed text-slate-200">
                     Applications are open for Form 1 learners and qualified transfer scholars seeking a structured, disciplined, and high-performing boarding environment in Makueni County.
                   </p>
-                  <div className="flex flex-wrap gap-4 pt-1 text-xs text-slate-300">
-                    <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap gap-4 pt-1 text-xs text-slate-200">
+                    <div className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.05] px-3 py-1.5 backdrop-blur-sm">
                       <CheckCircle2 className="h-4 w-4 text-gold shrink-0" />
                       <span>Ministry Approved Fees</span>
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.05] px-3 py-1.5 backdrop-blur-sm">
                       <CheckCircle2 className="h-4 w-4 text-aqua-400 shrink-0" />
                       <span>Instant Application Reference</span>
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.05] px-3 py-1.5 backdrop-blur-sm">
                       <CheckCircle2 className="h-4 w-4 text-gold shrink-0" />
                       <span>Comprehensive Boarding Care</span>
                     </div>
@@ -483,7 +488,7 @@ export default function HomePage() {
                   </Link>
                   <Link
                     href="/admissions"
-                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-800/80 px-6 py-3.5 font-semibold text-slate-100 shadow-sm transition hover:bg-slate-700 hover:border-slate-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua-400"
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 backdrop-blur-md px-6 py-3.5 font-semibold text-white shadow-sm transition hover:bg-white/20 hover:border-white/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua-400"
                   >
                     View Requirements & Fees
                   </Link>
@@ -505,7 +510,7 @@ export default function HomePage() {
               </div>
             </Reveal>
 
-            <Reveal>
+            <Reveal hoverLift>
               <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm sm:p-10 max-w-4xl mx-auto">
                 <div className="flex items-center justify-between">
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-aqua-50 border border-aqua-200/70 text-aqua-700">
@@ -588,11 +593,11 @@ export default function HomePage() {
 
           <div className="grid gap-6 lg:grid-cols-3">
             {blogPosts.map((post, index) => (
-              <Reveal key={post.title} delay={index * 0.05}>
+              <Reveal key={post.title} delay={index * 0.05} hoverLift>
                 <div className="group rounded-2xl border border-slate-200/90 bg-white shadow-sm hover:shadow-md hover:border-aqua-400 transition-all duration-300 overflow-hidden flex flex-col justify-between">
                   <div>
                     <div className="bg-slate-100 border-b border-slate-200 p-5 flex items-center justify-between">
-                      <span className="inline-flex items-center rounded-full bg-slate-900 px-3 py-1 text-xs font-semibold text-white">
+                      <span className="inline-flex items-center rounded-full bg-slate-900/90 border border-white/15 backdrop-blur-md px-3 py-1 text-xs font-semibold text-white shadow-sm">
                         {post.category}
                       </span>
                       <span className="text-xs font-medium text-slate-500">Official Bulletin</span>
@@ -620,8 +625,12 @@ export default function HomePage() {
         </section>
 
         {/* Upcoming Events */}
-        <section className="bg-slate-900 py-16 text-white border-t border-slate-800">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <section className="relative isolate overflow-hidden bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 py-16 text-white border-t border-slate-800/80">
+          {/* Subtle ambient glass lighting */}
+          <div className="pointer-events-none absolute -left-20 top-1/4 h-80 w-80 rounded-full bg-aqua-500/10 blur-3xl" />
+          <div className="pointer-events-none absolute right-10 bottom-10 h-80 w-80 rounded-full bg-gold/10 blur-3xl" />
+
+          <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal>
               <div className="mb-10 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                 <div>
@@ -641,11 +650,11 @@ export default function HomePage() {
 
             <div className="grid gap-6 lg:grid-cols-3">
               {events.map((event, index) => (
-                <Reveal key={event.title} delay={index * 0.05}>
-                  <div className="rounded-2xl border border-slate-800 bg-slate-800/80 p-6 text-white shadow-sm hover:border-slate-700 transition-all flex flex-col justify-between">
+                <Reveal key={event.title} delay={index * 0.05} hoverLift>
+                  <div className="group rounded-2xl border border-white/15 bg-white/[0.06] hover:bg-white/[0.12] backdrop-blur-2xl p-6 text-white shadow-[0_8px_32px_0_rgba(0,0,0,0.36)] hover:border-white/30 transition-all duration-300 flex flex-col justify-between ring-1 ring-white/10 hover:shadow-[0_12px_40px_0_rgba(0,0,0,0.45)] hover:-translate-y-0.5">
                     <div>
                       <div className="flex items-center justify-between mb-4">
-                        <span className="rounded-full bg-aqua-950/80 border border-aqua-800/60 px-3 py-1 text-xs font-semibold text-aqua-300">
+                        <span className="rounded-full bg-aqua-950/60 border border-aqua-400/30 backdrop-blur-md px-3 py-1 text-xs font-semibold text-aqua-300 shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)]">
                           {event.venue}
                         </span>
                         <div className="flex items-center gap-1.5 text-xs text-gold font-medium">
@@ -665,7 +674,7 @@ export default function HomePage() {
 
         {/* Newsletter Subscription */}
         <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <Reveal>
+          <Reveal hoverLift>
             <div className="overflow-hidden rounded-3xl bg-white border border-slate-200/90 p-8 shadow-sm sm:p-12">
               <div className="grid gap-8 lg:grid-cols-[1fr_0.9fr] lg:items-center">
                 <div>

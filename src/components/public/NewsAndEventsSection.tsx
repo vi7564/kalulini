@@ -162,7 +162,7 @@ export const NewsAndEventsSection: React.FC = () => {
             </div>
 
             {/* Quick Downloads Banner */}
-            <div className="p-5 rounded-2xl bg-charcoal-900 text-white border border-charcoal-800 flex items-center justify-between gap-4">
+            <div className="p-5 rounded-2xl bg-gradient-to-br from-charcoal-900/80 via-charcoal-900/60 to-charcoal-950/80 backdrop-blur-xl text-white border border-white/10 shadow-lg flex items-center justify-between gap-4">
               <div>
                 <h4 className="text-xs font-bold uppercase tracking-wider text-gold-400">
                   Official Academic Calendar

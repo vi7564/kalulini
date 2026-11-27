@@ -71,7 +71,7 @@ export default function FacilitiesPage() {
             </div>
 
             {/* Additional Safety & Health Amenities */}
-            <div className="bg-charcoal-900 text-white rounded-3xl p-8 sm:p-12 border border-charcoal-800">
+            <div className="bg-gradient-to-br from-charcoal-900/80 via-charcoal-900/60 to-charcoal-950/80 backdrop-blur-xl text-white rounded-3xl p-8 sm:p-12 border border-white/10 shadow-2xl">
               <h3 className="text-xl font-bold font-display text-gold-400 mb-6">
                 Health, Safety & Environmental Standards
               </h3>

@@ -18,7 +18,7 @@ export default function FAQsPage() {
   const filtered = FAQS_DATA.filter((faq) => {
     const matchesCat = selectedCat === 'All' || faq.category === selectedCat;
     const matchesSearch = faq.question.toLowerCase().includes(search.toLowerCase()) ||
-                          faq.answer.toLowerCase().includes(search.toLowerCase());
+      faq.answer.toLowerCase().includes(search.toLowerCase());
     return matchesCat && matchesSearch;
   });
 
@@ -62,11 +62,10 @@ export default function FAQsPage() {
                   <button
                     key={cat}
                     onClick={() => setSelectedCat(cat)}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                      selectedCat === cat
-                        ? 'bg-aqua-600 text-white shadow-sm'
-                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                    }`}
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${selectedCat === cat
+                      ? 'bg-aqua-600 text-white shadow-sm'
+                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                      }`}
                   >
                     {cat}
                   </button>
@@ -92,9 +91,8 @@ export default function FAQsPage() {
                         {item.question}
                       </span>
                       <ChevronDown
-                        className={`w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200 ${
-                          isOpen ? 'rotate-180 text-aqua-600' : ''
-                        }`}
+                        className={`w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 text-aqua-600' : ''
+                          }`}
                       />
                     </button>
                     {isOpen && (
@@ -108,7 +106,7 @@ export default function FAQsPage() {
             </div>
 
             {/* Contact Callout */}
-            <div className="p-6 rounded-2xl bg-charcoal-900 text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="p-6 rounded-2xl bg-gradient-to-br from-charcoal-900/80 via-charcoal-900/60 to-charcoal-950/80 backdrop-blur-xl border border-white/10 text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
               <div>
                 <h4 className="font-bold text-sm text-gold-400">Have a question not answered here?</h4>
                 <p className="text-xs text-slate-300 mt-0.5">Our admissions and administrative team is available to assist.</p>

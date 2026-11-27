@@ -3,9 +3,12 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { GraduationCap, Lock, Mail, ArrowRight } from 'lucide-react';
+import { FirebaseError } from 'firebase/app';
+import { sendPasswordResetEmail } from 'firebase/auth';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import { useNotification } from '@/context/NotificationContext';
+import { auth, firebaseConfigured } from '@/lib/firebase';
 import type { UserRole } from '@/types';
 
 function portalForRole(role: UserRole) {
@@ -22,6 +25,40 @@ export default function LoginPage() {
   const { showToast } = useNotification();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [resetLoading, setResetLoading] = useState(false);
+
+  const handlePasswordReset = async () => {
+    const trimmedEmail = email.trim();
+    if (!trimmedEmail) {
+      showToast('error', 'Email required', 'Enter your email address above to request a password reset.');
+      return;
+    }
+    if (!auth || !firebaseConfigured) {
+      showToast('error', 'Password reset unavailable', 'Firebase is not configured. Contact the school administrator.');
+      return;
+    }
+
+    setResetLoading(true);
+    try {
+      await sendPasswordResetEmail(auth, trimmedEmail);
+      showToast(
+        'info',
+        'Password reset requested',
+        'If an account exists for this email address, a reset link will be sent.',
+      );
+    } catch (error) {
+      console.error('Unable to request a portal password reset.', error);
+      showToast(
+        'error',
+        'Password reset unavailable',
+        error instanceof FirebaseError && error.code === 'auth/invalid-email'
+          ? 'Enter a valid email address.'
+          : 'Unable to send a reset email right now. Please try again or contact the school administrator.',
+      );
+    } finally {
+      setResetLoading(false);
+    }
+  };
 
   const handleLogin = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -38,7 +75,9 @@ export default function LoginPage() {
       showToast(
         'error',
         'Sign-in failed',
-        error instanceof Error ? error.message : 'Unable to sign in. Please try again.',
+        error instanceof FirebaseError && error.code === 'auth/invalid-credential'
+          ? 'Firebase did not accept this email and password. Check your details or use Forgot password to reset your password.'
+          : error instanceof Error ? error.message : 'Unable to sign in. Please try again.',
       );
     }
   };
@@ -63,7 +102,7 @@ export default function LoginPage() {
       </div>
 
       <div className="relative z-10 mt-8 w-full px-4 sm:mx-auto sm:max-w-md sm:px-0">
-        <div className="space-y-6 rounded-3xl border border-charcoal-700 bg-charcoal-900 px-6 py-8 shadow-2xl sm:px-10">
+        <div className="space-y-6 rounded-3xl border border-white/10 bg-gradient-to-b from-charcoal-900/80 via-charcoal-900/60 to-charcoal-950/80 p-6 shadow-2xl backdrop-blur-xl sm:p-10">
           <div className="text-center">
             <h2 className="text-lg font-bold text-white">Sign in to your portal</h2>
             <p className="mt-1 text-xs text-slate-400">
@@ -83,14 +122,24 @@ export default function LoginPage() {
                   required
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
-                  className="w-full rounded-xl border border-charcoal-700 bg-charcoal-800 py-2.5 pl-10 pr-4 text-white placeholder-slate-500 focus:border-aqua-500 focus:outline-none"
+                  className="w-full rounded-xl border border-white/10 bg-charcoal-800/50 py-2.5 pl-10 pr-4 text-white placeholder-slate-500 backdrop-blur-sm transition-all focus:border-aqua-500/80 focus:bg-charcoal-800/70 focus:outline-none"
                   placeholder="name@kaluliniboys.ac.ke"
                 />
               </div>
             </div>
 
             <div>
-              <label htmlFor="password" className="mb-1 block font-semibold text-slate-300">Password</label>
+              <div className="mb-1 flex items-center justify-between">
+                <label htmlFor="password" className="font-semibold text-slate-300">Password</label>
+                <button
+                  type="button"
+                  onClick={handlePasswordReset}
+                  disabled={resetLoading}
+                  className="font-semibold text-aqua-300 transition hover:text-aqua-200 hover:underline disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  {resetLoading ? 'Sending link...' : 'Forgot password?'}
+                </button>
+              </div>
               <div className="relative">
                 <Lock className="absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
                 <input
@@ -100,7 +149,7 @@ export default function LoginPage() {
                   required
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
-                  className="w-full rounded-xl border border-charcoal-700 bg-charcoal-800 py-2.5 pl-10 pr-4 text-white placeholder-slate-500 focus:border-aqua-500 focus:outline-none"
+                  className="w-full rounded-xl border border-white/10 bg-charcoal-800/50 py-2.5 pl-10 pr-4 text-white placeholder-slate-500 backdrop-blur-sm transition-all focus:border-aqua-500/80 focus:bg-charcoal-800/70 focus:outline-none"
                   placeholder="Your password"
                 />
               </div>
@@ -116,7 +165,7 @@ export default function LoginPage() {
             </button>
           </form>
 
-          <p className="border-t border-charcoal-700 pt-4 text-center text-xs text-slate-400">
+          <p className="border-t border-white/10 pt-4 text-center text-xs text-slate-400">
             New applicant?{' '}
             <Link href="/signup" className="font-semibold text-aqua-400 hover:underline">
               Create an account

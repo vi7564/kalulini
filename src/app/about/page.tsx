@@ -104,7 +104,7 @@ export default function AboutPage() {
             </div>
 
             {/* Core Values */}
-            <div id="values" className="bg-charcoal-900 text-white rounded-3xl p-8 sm:p-12 border border-charcoal-800 shadow-xl">
+            <div id="values" className="bg-gradient-to-br from-charcoal-900/80 via-charcoal-900/60 to-charcoal-950/80 backdrop-blur-xl text-white rounded-3xl p-8 sm:p-12 border border-white/10 shadow-2xl">
               <div className="text-center max-w-lg mx-auto mb-8">
                 <span className="text-xs font-bold uppercase tracking-widest text-gold-400">
                   Institutional Pillars
@@ -121,7 +121,7 @@ export default function AboutPage() {
                   { title: 'Innovation & Research', desc: 'Empirical experimentation, STEM problem-solving, and creative enterprise.' },
                   { title: 'Mutual Respect & Brotherhood', desc: 'Respecting peers, honoring faculty, and fostering inclusive school fellowship.' }
                 ].map((val, i) => (
-                  <div key={i} className="bg-charcoal-800 p-5 rounded-2xl border border-charcoal-700 hover:border-aqua-400/60 transition-all duration-300 shadow-sm">
+                  <div key={i} className="bg-charcoal-800/50 backdrop-blur-sm p-5 rounded-2xl border border-white/10 hover:border-aqua-400/60 hover:bg-charcoal-800/70 transition-all duration-300 shadow-sm">
                     <h4 className="text-gold font-bold text-sm mb-1.5">{val.title}</h4>
                     <p className="text-xs text-slate-200 leading-relaxed">{val.desc}</p>
                   </div>

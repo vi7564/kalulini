@@ -64,28 +64,28 @@ export const Navbar: React.FC = () => {
   return (
     <>
       <header
-        className={`sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md transition-all duration-300 ${
-          scrolled ? 'shadow-[0_8px_28px_rgba(15,23,42,0.12)]' : 'shadow-sm'
+        className={`sticky top-0 z-40 border-b border-slate-200 bg-white transition-shadow duration-200 ${
+          scrolled ? 'shadow-[0_4px_16px_rgba(15,23,42,0.06)]' : 'shadow-none'
         }`}
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-20 items-center justify-between gap-4">
-            <Link href="/" className="flex items-center gap-3">
+            <Link href="/" className="flex items-center gap-4">
               <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-aqua to-slate-900 text-white shadow-soft">
                 <GraduationCap className="h-7 w-7 text-gold" />
               </div>
               <div className="flex flex-col leading-none">
-                <span className="text-base font-black tracking-tight text-charcoal sm:text-lg">KALULINI BOYS</span>
-                <span className="mt-1 text-[10px] font-medium uppercase tracking-[0.2em] text-aqua-700">High School</span>
+                <span className="text-base font-bold tracking-tight text-charcoal sm:text-lg">KALULINI BOYS</span>
+                <span className="mt-2 text-[10px] font-normal uppercase tracking-[0.2em] text-aqua-800">High School</span>
               </div>
             </Link>
 
-            <nav className="hidden items-center gap-1 lg:flex">
+            <nav className="hidden items-center gap-2 lg:flex">
               {navItems.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-aqua-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua-700"
+                  className="rounded-xl px-4 py-2 text-sm font-normal text-slate-700 transition hover:bg-slate-100 hover:text-aqua-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua-700"
                 >
                   {item.label}
                 </Link>
@@ -96,15 +96,15 @@ export const Navbar: React.FC = () => {
                   onClick={() => handleDropdown('explore-menu')}
                   aria-expanded={activeDropdown === 'explore-menu'}
                   aria-controls="explore-menu"
-                  className="flex min-h-11 items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-aqua-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua-700"
+                  className="flex min-h-11 items-center gap-2 rounded-xl px-4 py-2 text-sm font-normal text-slate-700 transition hover:bg-slate-100 hover:text-aqua-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua-700"
                 >
                   Explore
                   <ChevronDown className="h-4 w-4" />
                 </button>
                 {activeDropdown === 'explore-menu' && (
-                  <div id="explore-menu" className="absolute left-0 top-full mt-2 w-56 rounded-xl border border-slate-200 bg-white p-2 shadow-soft">
+                  <div id="explore-menu" className="absolute left-0 top-full mt-2 w-56 rounded-2xl border border-slate-200 bg-white p-2 shadow-soft">
                     {exploreItems.map(({ label, href, icon: Icon }) => (
-                      <Link key={href} href={href} onClick={closeMenus} className="flex min-h-11 items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-aqua-800">
+                      <Link key={href} href={href} onClick={closeMenus} className="flex min-h-11 items-center gap-2 rounded-xl px-4 py-2 text-sm font-normal text-slate-700 hover:bg-slate-100 hover:text-aqua-800">
                         <Icon className="h-4 w-4 text-aqua" /> {label}
                       </Link>
                     ))}
@@ -117,7 +117,7 @@ export const Navbar: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
-                className="min-h-11 min-w-11 rounded-lg p-2 text-slate-700 transition hover:bg-slate-100 hover:text-aqua focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua-700"
+                className="min-h-11 min-w-11 rounded-xl p-2 text-slate-700 transition hover:bg-slate-100 hover:text-aqua focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua-700"
                 aria-label="Search"
                 aria-haspopup="dialog"
                 aria-expanded={searchOpen}
@@ -125,8 +125,8 @@ export const Navbar: React.FC = () => {
               >
                 <Search className="h-4 w-4" />
               </button>
-              <Link href="/admissions/apply" className="inline-flex min-h-11 items-center rounded-lg bg-gold px-4 py-2 text-xs font-bold uppercase tracking-wide text-charcoal transition hover:brightness-95">Apply now</Link>
-              <Link href={currentUser ? '/portal' : '/login'} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-aqua-600 px-4 py-2 text-xs font-bold uppercase tracking-wide text-white transition hover:bg-aqua-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua-700">
+              <Link href="/admissions/apply" className="inline-flex min-h-11 items-center rounded-xl bg-gold px-4 py-2 text-xs font-bold uppercase tracking-wide text-charcoal transition duration-200 motion-safe:hover:-translate-y-0.5 hover:brightness-95 motion-reduce:transition-none">Apply now</Link>
+              <Link href={currentUser ? '/portal' : '/login'} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-aqua-700 px-4 py-2 text-xs font-bold uppercase tracking-wide text-white transition duration-200 motion-safe:hover:-translate-y-0.5 hover:bg-aqua-800 motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua-700">
                 <LogIn className="h-4 w-4" />
                 Portal
               </Link>
@@ -136,7 +136,7 @@ export const Navbar: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
-                className="min-h-11 min-w-11 rounded-lg p-2 text-slate-700 transition hover:bg-slate-100 hover:text-aqua focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua-700"
+                className="min-h-11 min-w-11 rounded-xl p-2 text-slate-700 transition hover:bg-slate-100 hover:text-aqua focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua-700"
                 aria-label="Search"
                 aria-haspopup="dialog"
                 aria-expanded={searchOpen}
@@ -147,7 +147,7 @@ export const Navbar: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen((prev) => !prev)}
-                className="min-h-11 min-w-11 rounded-lg p-2 text-slate-700 transition hover:bg-slate-100 hover:text-aqua focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua-700"
+                className="min-h-11 min-w-11 rounded-xl p-2 text-slate-700 transition hover:bg-slate-100 hover:text-aqua focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua-700"
                 aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
                 aria-expanded={mobileMenuOpen}
                 aria-controls="mobile-menu"
@@ -159,14 +159,14 @@ export const Navbar: React.FC = () => {
         </div>
 
         {mobileMenuOpen && (
-          <div id="mobile-menu" className="border-t border-white/70 bg-white/90 px-4 py-4 shadow-soft backdrop-blur-xl lg:hidden">
+          <div id="mobile-menu" className="border-t border-slate-200 bg-white px-4 py-4 shadow-soft lg:hidden">
             <div className="flex flex-col gap-2">
               {navItems.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
                   onClick={closeMenus}
-                  className="flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-aqua-800"
+                  className="flex min-h-11 items-center rounded-xl px-4 py-2 text-sm font-normal text-slate-700 hover:bg-slate-100 hover:text-aqua-800"
                 >
                   {item.label}
                 </Link>
@@ -176,20 +176,20 @@ export const Navbar: React.FC = () => {
                 onClick={() => handleDropdown('explore-menu')}
                 aria-expanded={activeDropdown === 'explore-menu'}
                 aria-controls="mobile-explore-menu"
-                className="flex min-h-11 items-center justify-between rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-aqua-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua-700"
+                className="flex min-h-11 items-center justify-between rounded-xl px-4 py-2 text-left text-sm font-normal text-slate-700 hover:bg-slate-100 hover:text-aqua-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua-700"
               >
                 Explore <ChevronDown className={`h-4 w-4 transition-transform ${activeDropdown === 'explore-menu' ? 'rotate-180' : ''}`} />
               </button>
               {activeDropdown === 'explore-menu' && (
                 <div id="mobile-explore-menu" className="ml-3 flex flex-col gap-1 border-l-2 border-aqua-200 pl-3">
                   {exploreItems.map(({ label, href, icon: Icon }) => (
-                    <Link key={href} href={href} onClick={closeMenus} className="flex min-h-11 items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-aqua-800">
+                    <Link key={href} href={href} onClick={closeMenus} className="flex min-h-11 items-center gap-2 rounded-xl px-4 py-2 text-sm font-normal text-slate-700 hover:bg-slate-100 hover:text-aqua-800">
                       <Icon className="h-4 w-4 text-aqua" /> {label}
                     </Link>
                   ))}
                 </div>
               )}
-              <Link href={currentUser ? '/portal' : '/login'} onClick={closeMenus} className="mt-2 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-aqua-700 px-4 py-3 text-sm font-bold uppercase tracking-wide text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua-700">
+              <Link href={currentUser ? '/portal' : '/login'} onClick={closeMenus} className="mt-2 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-aqua-700 px-4 py-3 text-sm font-bold uppercase tracking-wide text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua-700">
                 <ShieldCheck className="h-4 w-4" /> Student Portal
               </Link>
             </div>

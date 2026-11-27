@@ -76,7 +76,7 @@ export default function TeacherDashboardPage() {
 
         {/* Faculty Direct Actions (5 Cols) */}
         <div className="lg:col-span-5 space-y-4">
-          <div className="bg-charcoal-900 text-white rounded-2xl p-6 border border-charcoal-800 space-y-3">
+          <div className="bg-gradient-to-br from-charcoal-900/80 via-charcoal-900/60 to-charcoal-950/80 backdrop-blur-xl text-white rounded-2xl p-6 border border-white/10 shadow-lg space-y-3">
             <span className="text-xs font-bold uppercase tracking-wider text-gold-400">Class Teacher Desk</span>
             <h4 className="text-base font-bold">Daily Roll Call Attendance</h4>
             <p className="text-xs text-slate-300 leading-relaxed">

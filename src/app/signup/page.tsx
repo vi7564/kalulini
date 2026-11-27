@@ -59,8 +59,8 @@ export default function SignupPage() {
           response.status === 404
             ? 'Access registration endpoint (/api/auth/register-request) not found (404).'
             : response.status >= 500
-            ? `Registration server error (${response.status}). Check server logs and Firebase Admin credentials.`
-            : `Unable to submit the access request (HTTP ${response.status}).`;
+              ? `Registration server error (${response.status}). Check server logs and Firebase Admin credentials.`
+              : `Unable to submit the access request (HTTP ${response.status}).`;
         throw new Error(result?.error || fallbackMessage);
       }
       registrationCommitted = true;
@@ -116,7 +116,7 @@ export default function SignupPage() {
       </div>
 
       <div className="relative z-10 mt-8 w-full px-4 sm:mx-auto sm:max-w-md sm:px-0">
-        <div className="space-y-6 rounded-3xl border border-charcoal-700 bg-charcoal-900 px-6 py-8 shadow-2xl sm:px-10">
+        <div className="space-y-6 rounded-3xl border border-white/10 bg-gradient-to-b from-charcoal-900/80 via-charcoal-900/60 to-charcoal-950/80 p-6 shadow-2xl backdrop-blur-xl sm:p-10">
           <div className="text-center">
             <h2 className="text-lg font-bold text-white">Create your portal account</h2>
             <p className="mt-1 text-xs text-slate-400">
@@ -137,11 +137,10 @@ export default function SignupPage() {
                 ] as const).map((option) => (
                   <label
                     key={option.value}
-                    className={`flex cursor-pointer items-start gap-2 rounded-xl border p-3 transition ${
-                      requestedRole === option.value
-                        ? 'border-aqua-500 bg-aqua-950/40'
-                        : 'border-charcoal-700 bg-charcoal-800 hover:border-charcoal-500'
-                    }`}
+                    className={`flex cursor-pointer items-start gap-2 rounded-xl border p-3 backdrop-blur-sm transition ${requestedRole === option.value
+                      ? 'border-aqua-500/80 bg-aqua-950/40'
+                      : 'border-white/10 bg-charcoal-800/50 hover:border-white/20 hover:bg-charcoal-800/70'
+                      }`}
                   >
                     <input
                       type="radio"
@@ -181,7 +180,7 @@ export default function SignupPage() {
                   required
                   value={displayName}
                   onChange={(event) => setDisplayName(event.target.value)}
-                  className="w-full rounded-xl border border-charcoal-700 bg-charcoal-800 py-2.5 pl-10 pr-4 text-white placeholder-slate-500 focus:border-aqua-500 focus:outline-none"
+                  className="w-full rounded-xl border border-white/10 bg-charcoal-800/50 py-2.5 pl-10 pr-4 text-white placeholder-slate-500 backdrop-blur-sm transition-all focus:border-aqua-500/80 focus:bg-charcoal-800/70 focus:outline-none"
                   placeholder="Your full name"
                 />
               </div>
@@ -198,7 +197,7 @@ export default function SignupPage() {
                   required
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
-                  className="w-full rounded-xl border border-charcoal-700 bg-charcoal-800 py-2.5 pl-10 pr-4 text-white placeholder-slate-500 focus:border-aqua-500 focus:outline-none"
+                  className="w-full rounded-xl border border-white/10 bg-charcoal-800/50 py-2.5 pl-10 pr-4 text-white placeholder-slate-500 backdrop-blur-sm transition-all focus:border-aqua-500/80 focus:bg-charcoal-800/70 focus:outline-none"
                   placeholder="you@example.com"
                 />
               </div>
@@ -216,7 +215,7 @@ export default function SignupPage() {
                   required
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
-                  className="w-full rounded-xl border border-charcoal-700 bg-charcoal-800 py-2.5 pl-10 pr-4 text-white placeholder-slate-500 focus:border-aqua-500 focus:outline-none"
+                  className="w-full rounded-xl border border-white/10 bg-charcoal-800/50 py-2.5 pl-10 pr-4 text-white placeholder-slate-500 backdrop-blur-sm transition-all focus:border-aqua-500/80 focus:bg-charcoal-800/70 focus:outline-none"
                   placeholder="At least 6 characters"
                 />
               </div>
@@ -232,7 +231,7 @@ export default function SignupPage() {
             </button>
           </form>
 
-          <p className="border-t border-charcoal-700 pt-4 text-center text-xs text-slate-400">
+          <p className="border-t border-white/10 pt-4 text-center text-xs text-slate-400">
             Already registered?{' '}
             <Link href="/login" className="font-semibold text-aqua-400 hover:underline">Sign in</Link>
           </p>

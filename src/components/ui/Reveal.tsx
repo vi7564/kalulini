@@ -7,6 +7,7 @@ export interface RevealProps extends Omit<HTMLMotionProps<'div'>, 'initial' | 'w
   delay?: number;
   y?: number;
   once?: boolean;
+  hoverLift?: boolean;
 }
 
 export function Reveal({
@@ -15,6 +16,7 @@ export function Reveal({
   delay = 0,
   y = 24,
   once = true,
+  hoverLift = false,
   ...props
 }: RevealProps) {
   const reduceMotion = useReducedMotion();
@@ -23,6 +25,7 @@ export function Reveal({
     <motion.div
       initial={reduceMotion ? false : { opacity: 0, y }}
       whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+      whileHover={hoverLift && !reduceMotion ? { y: -4, scale: 1.01, transition: { duration: 0.24, ease: 'easeOut' } } : undefined}
       viewport={{ once, amount: 0.2 }}
       transition={{ duration: 0.55, delay, ease: 'easeOut' }}
       className={cn(className)}

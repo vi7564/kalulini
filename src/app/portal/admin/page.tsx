@@ -122,7 +122,7 @@ export default function AdminDashboardPage() {
       </div>
 
       {/* Finance Snapshot */}
-      <div className="bg-charcoal-900 text-white rounded-3xl p-6 sm:p-8 border border-charcoal-800 shadow-institution flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="bg-gradient-to-br from-charcoal-900/80 via-charcoal-900/70 to-charcoal-950/85 backdrop-blur-xl text-white rounded-3xl p-6 sm:p-8 border border-white/10 shadow-institution flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-1">
           <span className="text-xs uppercase tracking-widest text-gold-400 font-bold">Term 1 2026 Financial Position</span>
           <h3 className="text-xl font-bold font-display">Term Fee Revenue & Outstanding Collections</h3>
@@ -130,11 +130,11 @@ export default function AdminDashboardPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-6">
-          <div className="bg-charcoal-800 p-4 rounded-xl border border-charcoal-700">
+          <div className="bg-charcoal-800/50 backdrop-blur-sm p-4 rounded-xl border border-white/10">
             <span className="text-[10px] uppercase font-bold tracking-wider text-emerald-400">Verified Collections</span>
             <div className="text-xl font-bold text-white mt-0.5">KES {feeSummary.totalCollected.toLocaleString()}</div>
           </div>
-          <div className="bg-charcoal-800 p-4 rounded-xl border border-charcoal-700">
+          <div className="bg-charcoal-800/50 backdrop-blur-sm p-4 rounded-xl border border-white/10">
             <span className="text-[10px] uppercase font-bold tracking-wider text-amber-400">Pending Balances</span>
             <div className="text-xl font-bold text-white mt-0.5">KES {feeSummary.totalPending.toLocaleString()}</div>
           </div>
@@ -243,11 +243,10 @@ export default function AdminDashboardPage() {
                     <td className="py-3 px-5 text-slate-600">{app.targetForm}</td>
                     <td className="py-3 px-5 font-bold text-slate-800">{app.kcpeMarks}</td>
                     <td className="py-3 px-5">
-                      <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
-                        app.status === 'Accepted' ? 'bg-emerald-100 text-emerald-800' :
+                      <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${app.status === 'Accepted' ? 'bg-emerald-100 text-emerald-800' :
                         app.status === 'Under Review' ? 'bg-amber-100 text-amber-800' :
-                        'bg-blue-100 text-blue-800'
-                      }`}>
+                          'bg-blue-100 text-blue-800'
+                        }`}>
                         {app.status}
                       </span>
                     </td>
